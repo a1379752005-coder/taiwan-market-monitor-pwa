@@ -3,6 +3,9 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { number, dateISO, mergeRows, medianPE } from '../public/core.mjs';
 
+import { collectFutures, fetchNight } from './taifex-futures.mjs';
+import { collectOptions, collectStrikes } from './taifex-options.mjs';
+
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const file=resolve(root,'public/data/market.json');
 const tw='https://openapi.twse.com.tw/v1/exchangeReport/';
@@ -133,13 +136,26 @@ export async function collect() {
       for(const r of all) if(r.name==='MarginPurchase'&&dateISO(r.date)&&number(r.TodayBalance)>0) updates.push({date:dateISO(r.date),margin:number(r.TodayBalance)});
     }],
     ['futures',async()=>{
-      const [d,rows]=await fin('TaiwanFuturesInstitutionalInvestors','TX');
-      const data=rows.map(r=>({name:r.institutional_investors,net:number(r.long_open_interest_balance_volume)===null||number(r.short_open_interest_balance_volume)===null?null:number(r.long_open_interest_balance_volume)-number(r.short_open_interest_balance_volume)}));
-      save('futures',d,data,'FinMind / TAIFEX');
+      const f=await collectFutures(get,fin,taipeiDate());
+      save('futures',f.date,f.data,f.source);
+      sections.futures.comparison=f.comparison;
+      sections.futures.previousDate=f.previousDate;
+      sections.futures.previousSource=f.previousSource;
+    }],
+    ['nightFutures',async()=>{
+      const n=await fetchNight(get);
+      save('nightFutures',n.date,n,'TAIFEX OpenAPI 盤後交易');
     }],
     ['options',async()=>{
-      const [d,rows]=await fin('TaiwanOptionInstitutionalInvestors','TXO');
-      save('options',d,rows.map(r=>({name:r.institutional_investors,type:r.call_put,long:number(r.long_open_interest_balance_volume),short:number(r.short_open_interest_balance_volume)})),'FinMind / TAIFEX');
+      const o=await collectOptions(get,fin,taipeiDate());
+      save('options',o.date,o.data,o.source);
+      sections.options.previousDate=o.previousDate;
+      sections.options.previousSource=o.previousSource;
+      sections.options.comparison=o.comparison;
+    }],
+    ['optionStrikes',async()=>{
+      const s=await collectStrikes(sections.optionStrikes,taipeiDate());
+      save('optionStrikes',s.date,s.data,'TAIFEX 公開行情簡表');
     }]
   ];
   // Keep requests modest and isolate failures from other sections.

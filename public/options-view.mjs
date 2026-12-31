@@ -41,3 +41,27 @@ export function optionPanel(options, pc, history = [], plot) {
   for (const r of stats.groups) html += '<div style="margin-top:16px"><strong>'+r.name+'</strong><div class="sub">多方 '+fmt(r.bull)+' 口 · 空方 '+fmt(r.bear)+' 口</div>'+bar(r.bullPct,'多方','空方')+'</div>';
   return html+'<div class="chart-note">多方 = 買進買權 + 賣出賣權。空方 = 賣出買權 + 買進賣權。占比以法人多空口數合計計算，僅供部位觀察。</div></section>';
 }
+export function optionDetailPanel(options, strikes) {
+  const foreign=Array.isArray(options?.data)?options.data.filter(r=>r.name==='外資'):[];
+  let html='<section class="panel"><div class="panel-head"><h2>外資選擇權部位</h2><span class="tag">'+safeDate(options?.date)+'</span></div>';
+  if(foreign.length===2) {
+    for(const r of foreign)html+='<div class="data-row"><strong>'+ (r.type==='買權'?'買權':'賣權')+'</strong><div class="right">多 '+fmt(r.long)+' · 空 '+fmt(r.short)+'<div class="sub">淨 '+signed(r.long-r.short)+' · 淨變化 '+signed(r.netChange)+'</div></div></div>';
+    html+='<div class="chart-note">比較日期 '+safeDate(options?.previousDate)+' · 單位為口</div>';
+  } else html+='<div class="sub">外資資料尚未取得。</div>';
+  html+='</section><section class="panel"><div class="panel-head"><h2>台指選擇權履約價分布</h2><span class="tag">'+safeDate(strikes?.date)+'</span></div>';
+  const rows=Array.isArray(strikes?.data?.rows)?strikes.data.rows:[];
+  const expiries=[...new Set(rows.map(r=>r.expiry).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=strikes.date))].sort();
+  if(!expiries.length)return html+'<div class="sub">履約價資料尚未取得。</div></section>';
+  const expiry=expiries[0], selected=rows.filter(r=>r.expiry===expiry);
+  html+='<div class="sub">最近到期 '+expiry+' · 未平倉口數</div>';
+  for(const side of ['call','put']){
+    const top=selected.filter(r=>Number.isFinite(r[side])).sort((a,b)=>b[side]-a[side]).slice(0,5);
+    const max=Math.max(1,...top.map(r=>r[side])),color=side==='call'?'#f87171':'#34d399';
+    html+='<h3>'+(side==='call'?'買權':'賣權')+' 未平倉量前五名</h3>';
+    for(const r of top){
+      const change=r[side+'Change'];
+      html+='<div style="margin:8px 0"><div class="sub" style="display:flex;justify-content:space-between"><span>'+fmt(r.strike)+'</span><span>'+fmt(r[side])+' 口 · 變化 '+signed(change)+'</span></div><div style="height:9px;background:#334155;border-radius:4px"><div style="height:9px;border-radius:4px;background:'+color+';width:'+(100*r[side]/max)+'%"></div></div></div>';
+    }
+  }
+  return html+'<div class="chart-note">比較日期 '+safeDate(strikes?.data?.previousDate)+'。未平倉集中價位僅供觀察，無法確認支撐或壓力。</div></section>';
+}
