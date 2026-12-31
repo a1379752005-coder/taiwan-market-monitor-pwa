@@ -18,18 +18,6 @@ jobs:
         run: |
           if [ -f quality-patch.zip ]; then
             unzip -o quality-patch.zip
-            python3 - <<'PY'
-          from pathlib import Path
-          p = Path('.github/workflows/market.yml')
-          lines = p.read_text().splitlines(keepends=True)
-          matches = [i for i, line in enumerate(lines) if line.strip() == 'run: node scripts/backfill.mjs']
-          if len(matches) != 1:
-              raise SystemExit('Expected one backfill step')
-          i = matches[0]
-          indent = len(lines[i]) - len(lines[i].lstrip())
-          lines.insert(i + 1, ' ' * (indent - 2) + '- name: Publish readable summary' + chr(10) + ' ' * indent + 'run: node scripts/brief.mjs' + chr(10))
-          p.write_text(''.join(lines))
-          PY
           fi
       - name: Run tests
         run: npm test
@@ -42,7 +30,7 @@ jobs:
             git rm quality-patch.zip
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add public scripts tests package.json GPT-README.md .github/workflows/market.yml
+            git add public scripts tests package.json GPT-README.md
             git commit -m 'Apply quality checks and publish readable summaries'
             git push origin HEAD:quality-gpt-readable
           fi
