@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T14:43:44.896Z",
+  "updatedAt": "2026-12-31T15:13:42.328Z",
   "sections": {
     "taiex": {
       "date": "2026-12-31",
@@ -9,7 +9,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:58.265Z"
+      "fetchedAt": "2026-12-31T15:13:56.350Z"
     },
     "tsmc": {
       "date": "2026-12-31",
@@ -19,7 +19,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:58.265Z"
+      "fetchedAt": "2026-12-31T15:13:56.350Z"
     },
     "chips": {
       "date": "2026-12-31",
@@ -30,7 +30,7 @@
       },
       "source": "TWSE BFI82U",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:44.896Z"
+      "fetchedAt": "2026-12-31T15:13:42.328Z"
     },
     "breadth": {
       "date": "2026-12-31",
@@ -42,7 +42,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:58.265Z"
+      "fetchedAt": "2026-12-31T15:13:56.350Z"
     },
     "otc": {
       "date": "2026-12-31",
@@ -52,7 +52,7 @@
       },
       "source": "TPEx tpex_index",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:44.896Z"
+      "fetchedAt": "2026-12-31T15:13:42.328Z"
     },
     "valuation": {
       "date": "2026-12-31",
@@ -70,7 +70,7 @@
       },
       "source": "FinMind / TWSE",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:44.896Z"
+      "fetchedAt": "2026-12-31T15:13:42.328Z"
     },
     "futures": {
       "date": "2026-12-31",
@@ -117,7 +117,7 @@
       ],
       "source": "TAIFEX 公開報表",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:44.896Z",
+      "fetchedAt": "2026-12-31T15:13:42.328Z",
       "comparison": {
         "same": true,
         "differences": []
@@ -185,7 +185,7 @@
       ],
       "source": "TAIFEX 公開報表",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:44.896Z",
+      "fetchedAt": "2026-12-31T15:13:42.328Z",
       "previousDate": "2026-12-30",
       "previousSource": "FinMind / TAIFEX",
       "comparison": {
@@ -202,7 +202,7 @@
       },
       "source": "TAIFEX 臺指選擇權 Put/Call",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:58.861Z"
+      "fetchedAt": "2026-12-31T15:13:56.846Z"
     },
     "nightFutures": {
       "date": "2026-12-31",
@@ -221,7 +221,7 @@
       },
       "source": "TAIFEX 公開夜盤報表",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:44.896Z"
+      "fetchedAt": "2026-12-31T15:13:42.328Z"
     },
     "optionStrikes": {
       "date": "2026-12-31",
@@ -863,7 +863,7 @@
       },
       "source": "TAIFEX 公開行情簡表",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:44.896Z"
+      "fetchedAt": "2026-12-31T15:13:42.328Z"
     },
     "vix": {
       "date": "2026-12-30",
@@ -974,7 +974,7 @@
       },
       "source": "Cboe VIX 歷史收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:44.896Z"
+      "fetchedAt": "2026-12-31T15:13:42.328Z"
     },
     "us10y": {
       "date": "2026-12-30",
@@ -1069,7 +1069,7 @@
       },
       "source": "美國財政部 10 年期殖利率",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:44.896Z"
+      "fetchedAt": "2026-12-31T15:13:42.328Z"
     },
     "wti": {
       "date": "2026-12-29",
@@ -1180,7 +1180,7 @@
       },
       "source": "FRED / EIA WTI 現貨",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:43:44.896Z"
+      "fetchedAt": "2026-12-31T15:13:42.328Z"
     }
   },
   "history": [
