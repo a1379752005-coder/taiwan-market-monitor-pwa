@@ -143,8 +143,8 @@ export async function collect() {
       sections.futures.previousSource=f.previousSource;
     }],
     ['nightFutures',async()=>{
-      const n=await fetchNight(get);
-      save('nightFutures',n.date,n,'TAIFEX OpenAPI 盤後交易');
+      const n=await fetchNight(get,taipeiDate());
+      save('nightFutures',n.date,n,n.source);
     }],
     ['options',async()=>{
       const o=await collectOptions(get,fin,taipeiDate());

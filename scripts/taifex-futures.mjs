@@ -146,8 +146,35 @@ export function smallTraderProxy(institutionRows, dailyRows) {
   return {date:inst.date,total,residualLong,residualShort,proxyPct:100*(residualLong-residualShort)/(residualLong+residualShort)};
 }
 export const taifexEndpoints = {institution:API+OFFICIAL,daily:API+'DailyMarketReportFut'};
-export async function fetchNight(get) {
-  return parseNight(await get(taifexEndpoints.daily));
+export function parseNightReport(html, expectedDate) {
+  const match=html.match(/<p\b[^>]*>\s*日期：\s*(\d{4}\/\d{2}\/\d{2})\s*<\/p>/);
+  if(!match||iso(match[1].replaceAll('/',''))!==expectedDate) throw Error('夜盤報表日期不符');
+  const table=[...html.matchAll(/<table\b[^>]*>[\s\S]*?<\/table>/gi)].map(m=>m[0])
+    .find(t=>t.includes('未沖銷契約量')&&t.includes('成交量')&&t.includes('TX'));
+  if(!table)throw Error('夜盤報表欄位缺漏');
+  const clean=s=>s.replace(/[▲▼%]/g,'');
+  const rs=[];
+  for(const tr of table.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)){
+    const c=[...tr[0].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>m[1].replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').trim());
+    if(c[0]!=='TX'||c.length<9)continue;
+    rs.push({Date:expectedDate,Contract:'TX','ContractMonth(Week)':c[1],TradingSession:'盤後',
+      Open:c[2],High:c[3],Low:c[4],Last:c[5],Change:clean(c[6]),'%':clean(c[7]),Volume:c[8]});
+  }
+  return parseNight(rs);
+}
+export async function fetchNight(get,today) {
+  let api=null;
+  try {api=parseNight(await get(taifexEndpoints.daily));}catch{}
+  if(today&&(!api||api.date<today)){
+    try {
+      const body=new URLSearchParams({queryType:'2',marketCode:'1',dateaddcnt:'',queryDate:today.replaceAll('-','/'),
+        commodity_id:'TX',commodity_id2:'',commodity_idt:'TX'});
+      const r=await fetch('https://www.taifex.com.tw/cht/3/futDailyMarketReport',{method:'POST',body,signal:AbortSignal.timeout(25000)});
+      if(r.ok){const n=parseNightReport(await r.text(),today);if(!api||n.date>api.date)return {...n,source:'TAIFEX 公開夜盤報表'};}
+    }catch{}
+  }
+  if(!api)throw Error('夜盤資料暫無');
+  return {...api,source:'TAIFEX OpenAPI 盤後交易'};
 }
 export async function fetchSmallTraderProxy(get) {
   const [institutions,daily]=await Promise.all([get(taifexEndpoints.institution),get(taifexEndpoints.daily)]);
