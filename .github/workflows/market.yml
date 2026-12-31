@@ -31,6 +31,8 @@ jobs:
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
         run: npm run collect
+      - name: Backfill historical valuation
+        run: node scripts/backfill.mjs
       - name: Save project and history
         run: |
           git config user.name 'market-data-bot'
