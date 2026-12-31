@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T14:28:15.583Z",
+  "updatedAt": "2026-12-31T14:33:13.027Z",
   "sections": {
     "taiex": {
       "date": "2026-12-31",
@@ -9,7 +9,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:31.018Z"
+      "fetchedAt": "2026-12-31T14:33:28.443Z"
     },
     "tsmc": {
       "date": "2026-12-31",
@@ -19,7 +19,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:31.018Z"
+      "fetchedAt": "2026-12-31T14:33:28.443Z"
     },
     "chips": {
       "date": "2026-12-31",
@@ -30,7 +30,7 @@
       },
       "source": "TWSE BFI82U",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:15.583Z"
+      "fetchedAt": "2026-12-31T14:33:13.027Z"
     },
     "breadth": {
       "date": "2026-12-31",
@@ -42,7 +42,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:31.018Z"
+      "fetchedAt": "2026-12-31T14:33:28.443Z"
     },
     "otc": {
       "date": "2026-12-31",
@@ -52,7 +52,7 @@
       },
       "source": "TPEx tpex_index",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:15.583Z"
+      "fetchedAt": "2026-12-31T14:33:13.027Z"
     },
     "valuation": {
       "date": "2026-12-31",
@@ -70,7 +70,7 @@
       },
       "source": "FinMind / TWSE",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:15.583Z"
+      "fetchedAt": "2026-12-31T14:33:13.027Z"
     },
     "futures": {
       "date": "2026-12-31",
@@ -117,7 +117,7 @@
       ],
       "source": "TAIFEX 公開報表",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:15.583Z",
+      "fetchedAt": "2026-12-31T14:33:13.027Z",
       "comparison": {
         "same": true,
         "differences": []
@@ -185,7 +185,7 @@
       ],
       "source": "TAIFEX 公開報表",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:15.583Z",
+      "fetchedAt": "2026-12-31T14:33:13.027Z",
       "previousDate": "2026-12-30",
       "previousSource": "FinMind / TAIFEX",
       "comparison": {
@@ -202,25 +202,26 @@
       },
       "source": "TAIFEX 臺指選擇權 Put/Call",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:31.563Z"
+      "fetchedAt": "2026-12-31T14:33:29.041Z"
     },
     "nightFutures": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "data": {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "contract": "TX",
         "month": "202701",
-        "open": 39079,
-        "high": 39303,
-        "low": 38613,
-        "last": 38709,
-        "volume": 23648,
-        "change": -370,
-        "changePct": -0.95
+        "open": 39178,
+        "high": 39358,
+        "low": 38215,
+        "last": 38470,
+        "volume": 28447,
+        "change": -720,
+        "changePct": -1.84,
+        "source": "TAIFEX 公開夜盤報表"
       },
-      "source": "TAIFEX OpenAPI 盤後交易",
+      "source": "TAIFEX 公開夜盤報表",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:15.583Z"
+      "fetchedAt": "2026-12-31T14:33:13.027Z"
     },
     "optionStrikes": {
       "date": "2026-12-31",
@@ -862,7 +863,7 @@
       },
       "source": "TAIFEX 公開行情簡表",
       "status": "ok",
-      "fetchedAt": "2026-12-31T14:28:15.583Z"
+      "fetchedAt": "2026-12-31T14:33:13.027Z"
     }
   },
   "history": [

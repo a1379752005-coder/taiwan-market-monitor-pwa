@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedFor": "2026-12-31",
-  "updatedAt": "2026-12-31T14:28:15.583Z",
+  "updatedAt": "2026-12-31T14:33:13.027Z",
   "note": "公開盤後快照。估值為上市個股本益比中位數代理值。各來源日期可能不同。",
   "sources": {
     "taiex": {
@@ -196,21 +196,22 @@
       }
     },
     "nightFutures": {
-      "date": "2026-12-30",
-      "source": "TAIFEX OpenAPI 盤後交易",
+      "date": "2026-12-31",
+      "source": "TAIFEX 公開夜盤報表",
       "status": "ok",
       "freshness": "recent",
       "data": {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "contract": "TX",
         "month": "202701",
-        "open": 39079,
-        "high": 39303,
-        "low": 38613,
-        "last": 38709,
-        "volume": 23648,
-        "change": -370,
-        "changePct": -0.95
+        "open": 39178,
+        "high": 39358,
+        "low": 38215,
+        "last": 38470,
+        "volume": 28447,
+        "change": -720,
+        "changePct": -1.84,
+        "source": "TAIFEX 公開夜盤報表"
       }
     },
     "optionStrikes": {
