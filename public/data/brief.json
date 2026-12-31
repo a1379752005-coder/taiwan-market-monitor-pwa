@@ -6,8 +6,8 @@
   "sources": {
     "taiex": {
       "date": "2026-12-31",
-      "source": "TWSE FMTQIK",
-      "status": "seed",
+      "source": "TWSE MI_INDEX 每日收盤",
+      "status": "ok",
       "freshness": "recent",
       "data": {
         "close": 38835.27,
@@ -15,13 +15,13 @@
       }
     },
     "tsmc": {
-      "date": "2026-12-30",
-      "source": "TWSE STOCK_DAY_ALL",
+      "date": "2026-12-31",
+      "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
       "freshness": "recent",
       "data": {
-        "close": 2175,
-        "change": 35
+        "close": 2150,
+        "change": -25
       }
     },
     "chips": {
@@ -36,15 +36,15 @@
       }
     },
     "breadth": {
-      "date": "2026-12-30",
-      "source": "TWSE STOCK_DAY_ALL",
+      "date": "2026-12-31",
+      "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
       "freshness": "recent",
       "data": {
-        "up": 522,
-        "down": 444,
-        "flat": 113,
-        "percent": 48.37812789620018
+        "up": 556,
+        "down": 413,
+        "flat": 111,
+        "percent": 51.48148148148148
       }
     },
     "otc": {
@@ -165,14 +165,14 @@
     },
     {
       "name": "市場寬度",
-      "value": null,
+      "value": 51.48148148148148,
       "unit": "%",
       "threshold": "上市四碼證券上漲家數占比低於 30%",
-      "active": null,
-      "date": "2026-12-30",
-      "samples": 0,
+      "active": false,
+      "date": "2026-12-31",
+      "samples": 1,
       "required": 1,
-      "reason": "來源日期與指數不同"
+      "reason": ""
     },
     {
       "name": "融資擴張",
@@ -197,10 +197,5 @@
       "reason": ""
     }
   ],
-  "errors": [
-    {
-      "section": "taiex",
-      "message": "來源日期落後，保留較新資料"
-    }
-  ]
+  "errors": []
 }

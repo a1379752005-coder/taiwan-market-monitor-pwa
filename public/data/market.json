@@ -7,18 +7,19 @@
         "close": 38835.27,
         "change": -240.64
       },
-      "source": "TWSE FMTQIK",
-      "status": "seed"
+      "source": "TWSE MI_INDEX 每日收盤",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T13:16:44.363Z"
     },
     "tsmc": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "data": {
-        "close": 2175,
-        "change": 35
+        "close": 2150,
+        "change": -25
       },
-      "source": "TWSE STOCK_DAY_ALL",
+      "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T12:50:31.143Z"
+      "fetchedAt": "2026-12-31T13:16:44.363Z"
     },
     "chips": {
       "date": "2026-12-31",
@@ -32,16 +33,16 @@
       "fetchedAt": "2026-12-31T12:50:31.143Z"
     },
     "breadth": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "data": {
-        "up": 522,
-        "down": 444,
-        "flat": 113,
-        "percent": 48.37812789620018
+        "up": 556,
+        "down": 413,
+        "flat": 111,
+        "percent": 51.48148148148148
       },
-      "source": "TWSE STOCK_DAY_ALL",
+      "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T12:50:31.143Z"
+      "fetchedAt": "2026-12-31T13:16:44.363Z"
     },
     "otc": {
       "date": "2026-12-31",
@@ -607,13 +608,9 @@
       "change": -240.64,
       "otc": 302.22,
       "margin": 8546814,
-      "pe": 15.3
+      "pe": 15.3,
+      "breadth": 51.48148148148148
     }
   ],
-  "errors": [
-    {
-      "section": "taiex",
-      "message": "來源日期落後，保留較新資料"
-    }
-  ]
+  "errors": []
 }
