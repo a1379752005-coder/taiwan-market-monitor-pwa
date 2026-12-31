@@ -18,6 +18,8 @@ jobs:
         run: npm test
       - name: Refresh dated daily close
         run: node scripts/tsmc.mjs
+      - name: Refresh market Put/Call ratio
+        run: node scripts/put-call.mjs
       - name: Generate readable summary
         run: node scripts/brief.mjs
       - name: Save refreshed feature snapshot
