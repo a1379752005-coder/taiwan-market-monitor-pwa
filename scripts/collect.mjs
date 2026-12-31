@@ -5,6 +5,7 @@ import { number, dateISO, mergeRows, medianPE } from '../public/core.mjs';
 
 import { collectFutures, fetchNight } from './taifex-futures.mjs';
 import { collectOptions, collectStrikes } from './taifex-options.mjs';
+import { usMarket } from './us-markets.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const file=resolve(root,'public/data/market.json');
@@ -88,6 +89,10 @@ export async function collect() {
     if(Object.keys(history).length) updates.push({date,...history});
   }
   const jobs=[
+    ...['vix','us10y','wti'].map(key=>[key,async()=>{
+      const s=await usMarket(key,taipeiDate(),old.sections?.[key]);
+      save(key,s.date,s.data,s.source);
+    }]),
     ['taiex',async()=>{
       const rows=parseIndex(await get(urls.taiex)); if(!rows.length) throw Error('無指數資料');
       updates.push(...rows);
