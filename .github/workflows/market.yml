@@ -36,6 +36,8 @@ jobs:
         run: npm run collect
       - name: Refresh TSMC from daily exchange report
         run: node scripts/tsmc.mjs
+      - name: Refresh market Put/Call ratio
+        run: node scripts/put-call.mjs
       - name: Backfill historical valuation
         run: node scripts/backfill.mjs
       - name: Publish readable summary
