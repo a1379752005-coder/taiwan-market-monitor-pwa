@@ -138,6 +138,17 @@
           "short": 14181
         }
       ]
+    },
+    "putCall": {
+      "date": "2026-12-31",
+      "source": "TAIFEX 臺指選擇權 Put/Call",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "putOI": 47788,
+        "callOI": 88293,
+        "ratio": 54.12433601757784
+      }
     }
   },
   "risks": [

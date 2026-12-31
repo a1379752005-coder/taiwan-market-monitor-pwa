@@ -13,6 +13,7 @@ valuation｜2026-12-31｜recent｜TWSE BWIBBU_d 個股本益比中位數｜{"pe"
 margin｜2026-12-31｜recent｜FinMind / TWSE｜{"balance":8546814}
 futures｜2026-12-31｜recent｜FinMind / TAIFEX｜[{"name":"自營商","net":-3574},{"name":"投信","net":100317},{"name":"外資","net":-102910}]
 options｜2026-12-31｜recent｜FinMind / TAIFEX｜[{"name":"自營商","type":"買權","long":23649,"short":17309},{"name":"投信","type":"買權","long":135,"short":23003},{"name":"外資","type":"買權","long":33712,"short":22003},{"name":"自營商","type":"賣權","long":13508,"short":13214},{"name":"投信","type":"賣權","long":174,"short":0},{"name":"外資","type":"賣權","long":14611,"short":14181}]
+putCall｜2026-12-31｜recent｜TAIFEX 臺指選擇權 Put/Call｜{"putOI":47788,"callOI":88293,"ratio":54.12433601757784}
 
 風險觀察
 指數回撤｜已觸發｜數值 -22.052825477620086 %｜樣本 82/60｜2026-12-31｜
