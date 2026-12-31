@@ -1,0 +1,295 @@
+{
+  "updatedAt": "2026-12-31T12:46:07.098Z",
+  "sections": {
+    "taiex": {
+      "date": "2026-12-31",
+      "data": {
+        "close": 38835.27,
+        "change": -240.64
+      },
+      "source": "TWSE FMTQIK",
+      "status": "seed"
+    },
+    "tsmc": {
+      "date": "2026-12-30",
+      "data": {
+        "close": 2175,
+        "change": 35
+      },
+      "source": "TWSE STOCK_DAY_ALL",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T12:46:07.098Z"
+    },
+    "chips": {
+      "date": "2026-12-31",
+      "data": {
+        "foreign": -21471246986,
+        "trust": -394546557,
+        "dealer": 1930561042
+      },
+      "source": "TWSE BFI82U",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T12:46:07.098Z"
+    },
+    "breadth": {
+      "date": "2026-12-30",
+      "data": {
+        "up": 522,
+        "down": 444,
+        "flat": 113,
+        "percent": 48.37812789620018
+      },
+      "source": "TWSE STOCK_DAY_ALL",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T12:46:07.098Z"
+    },
+    "otc": {
+      "date": "2026-12-31",
+      "data": {
+        "close": 302.22,
+        "change": 2.26
+      },
+      "source": "TPEx tpex_index",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T12:46:07.098Z"
+    },
+    "valuation": {
+      "date": "2026-12-30",
+      "data": {
+        "pe": 15.2
+      },
+      "source": "TWSE BWIBBU_d 個股本益比中位數",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T12:46:07.098Z"
+    },
+    "margin": {
+      "date": "2026-12-31",
+      "data": {
+        "balance": 8546814
+      },
+      "source": "FinMind / TWSE",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T12:46:07.098Z"
+    },
+    "futures": {
+      "date": "2026-12-31",
+      "data": [
+        {
+          "name": "自營商",
+          "net": -3574
+        },
+        {
+          "name": "投信",
+          "net": 100317
+        },
+        {
+          "name": "外資",
+          "net": -102910
+        }
+      ],
+      "source": "FinMind / TAIFEX",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T12:46:07.098Z"
+    },
+    "options": {
+      "date": "2026-12-31",
+      "data": [
+        {
+          "name": "自營商",
+          "type": "買權",
+          "long": 23649,
+          "short": 17309
+        },
+        {
+          "name": "投信",
+          "type": "買權",
+          "long": 135,
+          "short": 23003
+        },
+        {
+          "name": "外資",
+          "type": "買權",
+          "long": 33712,
+          "short": 22003
+        },
+        {
+          "name": "自營商",
+          "type": "賣權",
+          "long": 13508,
+          "short": 13214
+        },
+        {
+          "name": "投信",
+          "type": "賣權",
+          "long": 174,
+          "short": 0
+        },
+        {
+          "name": "外資",
+          "type": "賣權",
+          "long": 14611,
+          "short": 14181
+        }
+      ],
+      "source": "FinMind / TAIFEX",
+      "status": "ok",
+      "fetchedAt": "2026-12-31T12:46:07.098Z"
+    }
+  },
+  "history": [
+    {
+      "date": "2026-12-01",
+      "taiex": 41540.04,
+      "change": 420.49,
+      "otc": 317.46
+    },
+    {
+      "date": "2026-12-02",
+      "taiex": 41252.01,
+      "change": -288.03,
+      "otc": 310.92
+    },
+    {
+      "date": "2026-12-03",
+      "taiex": 42043.09,
+      "change": 791.08,
+      "otc": 324.92
+    },
+    {
+      "date": "2026-12-04",
+      "taiex": 40963.46,
+      "change": -1079.63,
+      "otc": 317.9
+    },
+    {
+      "date": "2026-12-07",
+      "taiex": 38886.28,
+      "change": -2077.18,
+      "otc": 300.13
+    },
+    {
+      "date": "2026-12-08",
+      "taiex": 38976.81,
+      "change": 90.53,
+      "otc": 304.39
+    },
+    {
+      "date": "2026-12-09",
+      "taiex": 38633.29,
+      "change": -343.52,
+      "otc": 302.13
+    },
+    {
+      "date": "2026-12-10",
+      "taiex": 38880.12,
+      "change": 246.83,
+      "otc": 310.27
+    },
+    {
+      "date": "2026-12-11",
+      "taiex": 36814.39,
+      "change": -2065.73,
+      "otc": 290.7,
+      "margin": 8497390
+    },
+    {
+      "date": "2026-12-14",
+      "taiex": 37028.17,
+      "change": 213.78,
+      "otc": 286.98,
+      "margin": 8468589
+    },
+    {
+      "date": "2026-12-15",
+      "taiex": 36102.06,
+      "change": -926.11,
+      "otc": 280.77,
+      "margin": 8462189
+    },
+    {
+      "date": "2026-12-16",
+      "taiex": 36866.52,
+      "change": 764.46,
+      "otc": 290.92,
+      "margin": 8496831
+    },
+    {
+      "date": "2026-12-17",
+      "taiex": 38267.23,
+      "change": 1400.71,
+      "otc": 303.62,
+      "margin": 8531870
+    },
+    {
+      "date": "2026-12-18",
+      "taiex": 38437.38,
+      "change": 170.15,
+      "otc": 300.16,
+      "margin": 8473853
+    },
+    {
+      "date": "2026-12-21",
+      "taiex": 39520.69,
+      "change": 1083.31,
+      "otc": 304.8,
+      "margin": 8464746
+    },
+    {
+      "date": "2026-12-22",
+      "taiex": 38667.49,
+      "change": -853.2,
+      "otc": 304.01,
+      "margin": 8503634
+    },
+    {
+      "date": "2026-12-23",
+      "taiex": 37271.13,
+      "change": -1396.36,
+      "otc": 289.94,
+      "margin": 8563149
+    },
+    {
+      "date": "2026-12-24",
+      "taiex": 38040.02,
+      "change": 768.89,
+      "otc": 290.22,
+      "margin": 8542124
+    },
+    {
+      "date": "2026-12-28",
+      "taiex": 37870.34,
+      "change": -169.68,
+      "otc": 288.87,
+      "margin": 8543195
+    },
+    {
+      "date": "2026-12-29",
+      "taiex": 38774.44,
+      "change": 904.1,
+      "otc": 300.75,
+      "margin": 8497933
+    },
+    {
+      "date": "2026-12-30",
+      "taiex": 39075.91,
+      "change": 301.47,
+      "breadth": 48.37812789620018,
+      "otc": 299.96,
+      "pe": 15.2,
+      "margin": 8533190
+    },
+    {
+      "date": "2026-12-31",
+      "taiex": 38835.27,
+      "change": -240.64,
+      "otc": 302.22,
+      "margin": 8546814
+    }
+  ],
+  "errors": [
+    {
+      "section": "taiex",
+      "message": "來源日期落後，保留較新資料"
+    }
+  ]
+}
