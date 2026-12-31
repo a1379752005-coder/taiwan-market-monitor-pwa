@@ -9,7 +9,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T13:17:52.497Z"
+      "fetchedAt": "2026-12-31T13:21:25.839Z"
     },
     "tsmc": {
       "date": "2026-12-31",
@@ -19,7 +19,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T13:17:52.497Z"
+      "fetchedAt": "2026-12-31T13:21:25.839Z"
     },
     "chips": {
       "date": "2026-12-31",
@@ -42,7 +42,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T13:17:52.497Z"
+      "fetchedAt": "2026-12-31T13:21:25.839Z"
     },
     "otc": {
       "date": "2026-12-31",
