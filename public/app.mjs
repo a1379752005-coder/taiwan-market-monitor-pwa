@@ -1,15 +1,16 @@
 import { number, quantile } from './core.mjs';
-import { assess, freshness } from './quality.mjs';
+import { freshness, taipeiToday } from './quality.mjs';
+import { assessRisk } from './risk-monitor.mjs';
 import { optionPanel, optionDetailPanel } from './options-view.mjs';
 const $=s=>document.querySelector(s);
 const pages=[['home','⌂','首頁'],['chips','⇄','籌碼'],['risk','◉','風險'],['value','≋','估值'],['history','▤','歷史']];
-const names={taiex:'加權指數',tsmc:'台積電',otc:'櫃買指數',breadth:'上市市場寬度',chips:'上市三大法人',valuation:'上市本益比中位數',margin:'上市融資餘額',futures:'台指期法人',options:'台指選擇權法人',putCall:'台指選擇權 Put/Call',nightFutures:'台指期夜盤',optionStrikes:'選擇權履約價'};
+const names={taiex:'加權指數',tsmc:'台積電',otc:'櫃買指數',breadth:'上市市場寬度',chips:'上市三大法人',valuation:'上市本益比中位數',margin:'上市融資餘額',futures:'台指期法人',options:'台指選擇權法人',putCall:'台指選擇權 Put/Call',nightFutures:'台指期夜盤',optionStrikes:'選擇權履約價',vix:'VIX',us10y:'美國 10 年期公債',wti:'WTI 現貨'};
 let data={sections:{},history:[],errors:[]},page='home',range='1m',offline=false,loading=false,timer;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=2)=>number(n)===null?'—':Number(n).toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:d});
 const signed=(n,d=2)=>number(n)===null?'—':(n>0?'+':'')+fmt(n,d);
 const cls=n=>number(n)===null?'':n>0?'up':n<0?'down':'';
-const metrics=rows=>assess(rows,data.sections);
+const metrics=rows=>assessRisk(rows,data.sections,taipeiToday());
 const section=k=>data.sections?.[k];
 const val=k=>section(k)?.data;
 const dt=k=>section(k)?.date||'尚無資料';
@@ -53,9 +54,13 @@ function home(){
     callout('資料由雲端排程抓取，手機開啟時自動讀取最新快照。盤後數據可能延遲，請查看各項資料日期。');
 }
 function risk(){
+  const levels={green:'綠燈',yellow:'黃燈',red:'紅燈',unknown:'無法判斷'};
+  const colors={green:'#34d399',yellow:'#fbbf24',red:'#f87171',unknown:'#64748b'};
+  const macro=[['vix','VIX','點'],['us10y','美國 10 年期公債','%'],['wti','WTI 現貨','美元／桶']];
   return heading('Risk monitor','五大風險警示','規則式觀察指標 · 非崩盤預測')+
-    '<section class="panel">'+metrics(data.history).map(r=>'<div class="risk-row"><div><div class="risk-title"><span class="lamp '+(r.active===null?'':r.active?'on':'off')+'"></span>'+r.name+'</div><div class="sub">'+r.threshold+'</div><div class="sub">樣本 '+r.samples+'/'+r.required+' · '+esc(r.date||'無日期')+(r.reason?' · '+esc(r.reason):'')+'</div></div><div class="right"><strong>'+fmt(r.value,1)+(r.value===null?'':' '+r.unit)+'</strong><div class="sub">'+(r.active===null?'暫無判定':r.active?'已觸發':'未觸發')+'</div></div></div>').join('')+'</section>'+
-    callout('門檻為本工具設定的觀察規則。指數需累積 20 / 60 個交易日，融資需 6 筆，估值需 20 筆。灰燈表示資料不足。');
+    '<section class="panel">'+metrics(data.history).map(r=>'<div class="risk-row"><div><div class="risk-title"><span class="lamp" style="background:'+colors[r.level]+'"></span>'+r.name+'</div><div class="sub">'+r.threshold+'</div><div class="sub">樣本 '+r.samples+'/'+r.required+' · '+esc(r.date||'無日期')+(r.reason?' · '+esc(r.reason):'')+'</div></div><div class="right"><strong>'+fmt(r.value,1)+(r.value===null?'':' '+r.unit)+'</strong><div class="sub">'+levels[r.level]+'</div></div></div>').join('')+'</section>'+
+    '<section class="panel"><h2>美國市場資料</h2>'+macro.map(([k,n,u])=>{const s=section(k),v=s?.data?.value;return '<div class="data-row"><div><strong>'+n+'</strong><div class="sub">'+esc(s?.date||'尚未取得')+' · '+esc(s?.source||'無來源')+'</div></div><div class="right">'+(v==null?'—':fmt(v,2)+' '+u)+(s&&freshness(s.date)!=='recent'?'<div class="sub">資料過舊</div>':'')+'</div></div>';}).join('')+'</section>'+
+    callout('燈號門檻為本工具設定。估值使用個股本益比中位數代理值。資料過舊或不足時顯示灰燈。');
 }
 function chips(){
   let c=val('chips'),f=val('futures'),o=val('options'),margin=val('margin'),b=val('breadth');
