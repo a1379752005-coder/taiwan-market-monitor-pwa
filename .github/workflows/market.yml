@@ -1,6 +1,9 @@
 name: Taiwan Market Monitor
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['public/**', 'scripts/**', 'tests/**', '.github/workflows/market.yml', 'package.json']
   schedule:
     - cron: '30 9 * * 1-5'
     - cron: '30 11 * * 1-5'
