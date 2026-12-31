@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T12:50:31.143Z",
+  "updatedAt": "2026-12-31T13:33:34.648Z",
   "sections": {
     "taiex": {
       "date": "2026-12-31",
@@ -9,7 +9,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T13:22:20.849Z"
+      "fetchedAt": "2026-12-31T13:33:48.359Z"
     },
     "tsmc": {
       "date": "2026-12-31",
@@ -19,7 +19,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T13:22:20.849Z"
+      "fetchedAt": "2026-12-31T13:33:48.359Z"
     },
     "chips": {
       "date": "2026-12-31",
@@ -30,7 +30,7 @@
       },
       "source": "TWSE BFI82U",
       "status": "ok",
-      "fetchedAt": "2026-12-31T12:50:31.143Z"
+      "fetchedAt": "2026-12-31T13:33:34.648Z"
     },
     "breadth": {
       "date": "2026-12-31",
@@ -42,7 +42,7 @@
       },
       "source": "TWSE MI_INDEX 每日收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T13:22:20.849Z"
+      "fetchedAt": "2026-12-31T13:33:48.359Z"
     },
     "otc": {
       "date": "2026-12-31",
@@ -52,7 +52,7 @@
       },
       "source": "TPEx tpex_index",
       "status": "ok",
-      "fetchedAt": "2026-12-31T12:50:31.143Z"
+      "fetchedAt": "2026-12-31T13:33:34.648Z"
     },
     "valuation": {
       "date": "2026-12-31",
@@ -70,7 +70,7 @@
       },
       "source": "FinMind / TWSE",
       "status": "ok",
-      "fetchedAt": "2026-12-31T12:50:31.143Z"
+      "fetchedAt": "2026-12-31T13:33:34.648Z"
     },
     "futures": {
       "date": "2026-12-31",
@@ -90,7 +90,7 @@
       ],
       "source": "FinMind / TAIFEX",
       "status": "ok",
-      "fetchedAt": "2026-12-31T12:50:31.143Z"
+      "fetchedAt": "2026-12-31T13:33:34.648Z"
     },
     "options": {
       "date": "2026-12-31",
@@ -134,7 +134,7 @@
       ],
       "source": "FinMind / TAIFEX",
       "status": "ok",
-      "fetchedAt": "2026-12-31T12:50:31.143Z"
+      "fetchedAt": "2026-12-31T13:33:34.648Z"
     },
     "putCall": {
       "date": "2026-12-31",
@@ -145,7 +145,7 @@
       },
       "source": "TAIFEX 臺指選擇權 Put/Call",
       "status": "ok",
-      "fetchedAt": "2026-12-31T13:22:21.411Z"
+      "fetchedAt": "2026-12-31T13:33:49.342Z"
     }
   },
   "history": [
@@ -689,5 +689,10 @@
       "pcRatio": 54.12433601757784
     }
   ],
-  "errors": []
+  "errors": [
+    {
+      "section": "valuation",
+      "message": "來源日期落後，保留較新資料"
+    }
+  ]
 }

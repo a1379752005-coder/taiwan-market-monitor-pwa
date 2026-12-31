@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedFor": "2026-12-31",
-  "updatedAt": "2026-12-31T12:50:31.143Z",
+  "updatedAt": "2026-12-31T13:33:34.648Z",
   "note": "公開盤後快照。估值為上市個股本益比中位數代理值。各來源日期可能不同。",
   "sources": {
     "taiex": {
@@ -208,5 +208,10 @@
       "reason": ""
     }
   ],
-  "errors": []
+  "errors": [
+    {
+      "section": "valuation",
+      "message": "來源日期落後，保留較新資料"
+    }
+  ]
 }
