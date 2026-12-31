@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedFor": "2026-12-31",
-  "updatedAt": "2026-12-31T13:33:34.648Z",
+  "updatedAt": "2026-12-31T14:28:15.583Z",
   "note": "公開盤後快照。估值為上市個股本益比中位數代理值。各來源日期可能不同。",
   "sources": {
     "taiex": {
@@ -77,27 +77,54 @@
     },
     "futures": {
       "date": "2026-12-31",
-      "source": "FinMind / TAIFEX",
+      "source": "TAIFEX 公開報表",
       "status": "ok",
       "freshness": "recent",
       "data": [
         {
           "name": "自營商",
-          "net": -3574
+          "buy": 3103,
+          "sell": 3261,
+          "long": 1495,
+          "short": 5069,
+          "net": -3574,
+          "longAmount": 11641203,
+          "shortAmount": 39426736,
+          "netAmount": -27785533,
+          "netChange": -158,
+          "netAmountChange": -1013962
         },
         {
           "name": "投信",
-          "net": 100317
+          "buy": 450,
+          "sell": 804,
+          "long": 103910,
+          "short": 3593,
+          "net": 100317,
+          "longAmount": 807900250,
+          "shortAmount": 27935575,
+          "netAmount": 779964675,
+          "netChange": -354,
+          "netAmountChange": -9094623
         },
         {
           "name": "外資",
-          "net": -102910
+          "buy": 39618,
+          "sell": 38071,
+          "long": 5063,
+          "short": 107973,
+          "net": -102910,
+          "longAmount": 39368544,
+          "shortAmount": 839532390,
+          "netAmount": -800163846,
+          "netChange": 1642,
+          "netAmountChange": 19354797
         }
       ]
     },
     "options": {
       "date": "2026-12-31",
-      "source": "FinMind / TAIFEX",
+      "source": "TAIFEX 公開報表",
       "status": "ok",
       "freshness": "recent",
       "data": [
@@ -105,37 +132,55 @@
           "name": "自營商",
           "type": "買權",
           "long": 23649,
-          "short": 17309
+          "short": 17309,
+          "longChange": 2420,
+          "shortChange": 2658,
+          "netChange": -238
         },
         {
           "name": "投信",
           "type": "買權",
           "long": 135,
-          "short": 23003
+          "short": 23003,
+          "longChange": 0,
+          "shortChange": -5,
+          "netChange": 5
         },
         {
           "name": "外資",
           "type": "買權",
           "long": 33712,
-          "short": 22003
+          "short": 22003,
+          "longChange": 3090,
+          "shortChange": 4777,
+          "netChange": -1687
         },
         {
           "name": "自營商",
           "type": "賣權",
           "long": 13508,
-          "short": 13214
+          "short": 13214,
+          "longChange": 1764,
+          "shortChange": 2648,
+          "netChange": -884
         },
         {
           "name": "投信",
           "type": "賣權",
           "long": 174,
-          "short": 0
+          "short": 0,
+          "longChange": 0,
+          "shortChange": 0,
+          "netChange": 0
         },
         {
           "name": "外資",
           "type": "賣權",
           "long": 14611,
-          "short": 14181
+          "short": 14181,
+          "longChange": 4228,
+          "shortChange": 4245,
+          "netChange": -17
         }
       ]
     },
@@ -148,6 +193,666 @@
         "putOI": 47788,
         "callOI": 88293,
         "ratio": 54.12433601757784
+      }
+    },
+    "nightFutures": {
+      "date": "2026-12-30",
+      "source": "TAIFEX OpenAPI 盤後交易",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "date": "2026-12-30",
+        "contract": "TX",
+        "month": "202701",
+        "open": 39079,
+        "high": 39303,
+        "low": 38613,
+        "last": 38709,
+        "volume": 23648,
+        "change": -370,
+        "changePct": -0.95
+      }
+    },
+    "optionStrikes": {
+      "date": "2026-12-31",
+      "source": "TAIFEX 公開行情簡表",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "rows": [
+          {
+            "series": "202701F1",
+            "expiry": "2027-01-04",
+            "strike": 38600,
+            "call": 134,
+            "put": 236,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F1",
+            "expiry": "2027-01-04",
+            "strike": 38650,
+            "call": 49,
+            "put": 201,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F1",
+            "expiry": "2027-01-04",
+            "strike": 38700,
+            "call": 165,
+            "put": 223,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F1",
+            "expiry": "2027-01-04",
+            "strike": 38750,
+            "call": 85,
+            "put": 145,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F1",
+            "expiry": "2027-01-04",
+            "strike": 38800,
+            "call": 359,
+            "put": 351,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F1",
+            "expiry": "2027-01-04",
+            "strike": 38850,
+            "call": 90,
+            "put": 136,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F1",
+            "expiry": "2027-01-04",
+            "strike": 38900,
+            "call": 632,
+            "put": 195,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F1",
+            "expiry": "2027-01-04",
+            "strike": 38950,
+            "call": 211,
+            "put": 139,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F1",
+            "expiry": "2027-01-04",
+            "strike": 39000,
+            "call": 1069,
+            "put": 417,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F1",
+            "expiry": "2027-01-04",
+            "strike": 39050,
+            "call": 181,
+            "put": 73,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W1",
+            "expiry": "2027-01-06",
+            "strike": 38600,
+            "call": 27,
+            "put": 131,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W1",
+            "expiry": "2027-01-06",
+            "strike": 38650,
+            "call": 11,
+            "put": 5,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W1",
+            "expiry": "2027-01-06",
+            "strike": 38700,
+            "call": 7,
+            "put": 8,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W1",
+            "expiry": "2027-01-06",
+            "strike": 38750,
+            "call": 14,
+            "put": 24,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W1",
+            "expiry": "2027-01-06",
+            "strike": 38800,
+            "call": 22,
+            "put": 27,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W1",
+            "expiry": "2027-01-06",
+            "strike": 38850,
+            "call": 54,
+            "put": 9,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W1",
+            "expiry": "2027-01-06",
+            "strike": 38900,
+            "call": 41,
+            "put": 9,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W1",
+            "expiry": "2027-01-06",
+            "strike": 38950,
+            "call": 20,
+            "put": 3,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W1",
+            "expiry": "2027-01-06",
+            "strike": 39000,
+            "call": 286,
+            "put": 103,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W1",
+            "expiry": "2027-01-06",
+            "strike": 39050,
+            "call": 16,
+            "put": 11,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F2",
+            "expiry": "2027-01-08",
+            "strike": 38600,
+            "call": 2,
+            "put": 1,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F2",
+            "expiry": "2027-01-08",
+            "strike": 38650,
+            "call": 0,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F2",
+            "expiry": "2027-01-08",
+            "strike": 38700,
+            "call": 4,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F2",
+            "expiry": "2027-01-08",
+            "strike": 38750,
+            "call": 0,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F2",
+            "expiry": "2027-01-08",
+            "strike": 38800,
+            "call": 4,
+            "put": 1,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F2",
+            "expiry": "2027-01-08",
+            "strike": 38850,
+            "call": 0,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F2",
+            "expiry": "2027-01-08",
+            "strike": 38900,
+            "call": 3,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F2",
+            "expiry": "2027-01-08",
+            "strike": 38950,
+            "call": 5,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F2",
+            "expiry": "2027-01-08",
+            "strike": 39000,
+            "call": 137,
+            "put": 1,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701F2",
+            "expiry": "2027-01-08",
+            "strike": 39050,
+            "call": 0,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W2",
+            "expiry": "2027-01-13",
+            "strike": 38600,
+            "call": 2,
+            "put": 5,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W2",
+            "expiry": "2027-01-13",
+            "strike": 38650,
+            "call": 1,
+            "put": 3,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W2",
+            "expiry": "2027-01-13",
+            "strike": 38700,
+            "call": 1,
+            "put": 1,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W2",
+            "expiry": "2027-01-13",
+            "strike": 38750,
+            "call": 0,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W2",
+            "expiry": "2027-01-13",
+            "strike": 38800,
+            "call": 0,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W2",
+            "expiry": "2027-01-13",
+            "strike": 38850,
+            "call": 0,
+            "put": 5,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W2",
+            "expiry": "2027-01-13",
+            "strike": 38900,
+            "call": 0,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W2",
+            "expiry": "2027-01-13",
+            "strike": 38950,
+            "call": 0,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W2",
+            "expiry": "2027-01-13",
+            "strike": 39000,
+            "call": 5,
+            "put": 2,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701W2",
+            "expiry": "2027-01-13",
+            "strike": 39050,
+            "call": 0,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 37900,
+            "call": 14,
+            "put": 36,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 38000,
+            "call": 741,
+            "put": 592,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 38100,
+            "call": 923,
+            "put": 63,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 38200,
+            "call": 520,
+            "put": 74,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 38300,
+            "call": 116,
+            "put": 54,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 38400,
+            "call": 137,
+            "put": 35,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 38500,
+            "call": 117,
+            "put": 86,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 38600,
+            "call": 88,
+            "put": 32,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 38700,
+            "call": 135,
+            "put": 42,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 38800,
+            "call": 112,
+            "put": 39,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 38900,
+            "call": 55,
+            "put": 118,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 39000,
+            "call": 489,
+            "put": 466,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 39100,
+            "call": 37,
+            "put": 19,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 39200,
+            "call": 151,
+            "put": 17,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 39300,
+            "call": 73,
+            "put": 26,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 39400,
+            "call": 54,
+            "put": 24,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 39500,
+            "call": 314,
+            "put": 261,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 39600,
+            "call": 60,
+            "put": 42,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 39700,
+            "call": 33,
+            "put": 24,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202701",
+            "expiry": "2027-01-20",
+            "strike": 39800,
+            "call": 83,
+            "put": 22,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202702",
+            "expiry": "2027-02-17",
+            "strike": 38400,
+            "call": 0,
+            "put": 30,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202702",
+            "expiry": "2027-02-17",
+            "strike": 38500,
+            "call": 20,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202702",
+            "expiry": "2027-02-17",
+            "strike": 38600,
+            "call": 4,
+            "put": 41,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202702",
+            "expiry": "2027-02-17",
+            "strike": 38700,
+            "call": 2,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202702",
+            "expiry": "2027-02-17",
+            "strike": 38800,
+            "call": 6,
+            "put": 8,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202702",
+            "expiry": "2027-02-17",
+            "strike": 38900,
+            "call": 10,
+            "put": 0,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202702",
+            "expiry": "2027-02-17",
+            "strike": 39000,
+            "call": 17,
+            "put": 20,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202702",
+            "expiry": "2027-02-17",
+            "strike": 39100,
+            "call": 44,
+            "put": 5,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202702",
+            "expiry": "2027-02-17",
+            "strike": 39200,
+            "call": 0,
+            "put": 6,
+            "callChange": null,
+            "putChange": null
+          },
+          {
+            "series": "202702",
+            "expiry": "2027-02-17",
+            "strike": 39300,
+            "call": 2,
+            "put": 10,
+            "callChange": null,
+            "putChange": null
+          }
+        ],
+        "previousDate": null,
+        "previousRows": []
       }
     }
   },
