@@ -1,8 +1,9 @@
 import { number, quantile } from './core.mjs';
 import { assess, freshness } from './quality.mjs';
+import { optionPanel } from './options-view.mjs';
 const $=s=>document.querySelector(s);
 const pages=[['home','⌂','首頁'],['chips','⇄','籌碼'],['risk','◉','風險'],['value','≋','估值'],['history','▤','歷史']];
-const names={taiex:'加權指數',tsmc:'台積電',otc:'櫃買指數',breadth:'上市市場寬度',chips:'上市三大法人',valuation:'上市本益比中位數',margin:'上市融資餘額',futures:'台指期法人',options:'台指選擇權法人'};
+const names={taiex:'加權指數',tsmc:'台積電',otc:'櫃買指數',breadth:'上市市場寬度',chips:'上市三大法人',valuation:'上市本益比中位數',margin:'上市融資餘額',futures:'台指期法人',options:'台指選擇權法人',putCall:'台指選擇權 Put/Call'};
 let data={sections:{},history:[],errors:[]},page='home',range='1m',offline=false,loading=false,timer;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=2)=>number(n)===null?'—':Number(n).toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:d});
@@ -55,6 +56,7 @@ function chips(){
   let c=val('chips'),f=val('futures'),o=val('options'),margin=val('margin'),b=val('breadth');
   const flow=(name,n)=>'<div class="flow-row"><span>'+name+'</span><strong class="right '+cls(n)+'">'+signed(number(n)===null?null:n/1e8,2)+' 億</strong></div>';
   return heading('Capital flow','籌碼觀察','上市法人買賣金額與期權未平倉')+
+    optionPanel(section('options'),section('putCall'),data.history,plot)+
     '<section class="panel"><div class="panel-head"><h2>上市三大法人</h2><span class="tag">'+dt('chips')+'</span></div>'+(c?flow('外資及陸資',c.foreign)+flow('投信',c.trust)+flow('自營商',c.dealer):empty('法人資料尚未取得'))+'<div class="chart-note">買進減賣出，單位新台幣億元</div></section>'+
     '<section class="panel"><div class="panel-head"><h2>台指期法人</h2><span class="tag">'+dt('futures')+'</span></div>'+(Array.isArray(f)?f.map(r=>'<div class="flow-row"><span>'+esc(r.name)+'</span><strong class="right '+cls(r.net)+'">'+signed(r.net,0)+' 口</strong></div>').join(''):empty('期貨資料尚未取得'))+'<div class="chart-note">多方未平倉減空方未平倉</div></section>'+
     '<section class="panel"><div class="panel-head"><h2>台指選擇權法人</h2><span class="tag">'+dt('options')+'</span></div>'+(Array.isArray(o)?'<div class="table-wrap"><table><thead><tr><th>法人／別</th><th>多方</th><th>空方</th></tr></thead><tbody>'+o.map(r=>'<tr><td>'+esc(r.name)+' '+esc(r.type)+'</td><td>'+fmt(r.long,0)+'</td><td>'+fmt(r.short,0)+'</td></tr>').join('')+'</tbody></table></div>':empty('選擇權資料尚未取得'))+'</section>'+
