@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "generatedFor": "2026-12-31",
+  "updatedAt": "2026-12-31T12:50:31.143Z",
+  "note": "公開盤後快照。估值為上市個股本益比中位數代理值。各來源日期可能不同。",
+  "sources": {
+    "taiex": {
+      "date": "2026-12-31",
+      "source": "TWSE MI_INDEX 每日收盤",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "close": 38835.27,
+        "change": -240.64
+      }
+    },
+    "tsmc": {
+      "date": "2026-12-31",
+      "source": "TWSE MI_INDEX 每日收盤",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "close": 2150,
+        "change": -25
+      }
+    },
+    "chips": {
+      "date": "2026-12-31",
+      "source": "TWSE BFI82U",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "foreign": -21471246986,
+        "trust": -394546557,
+        "dealer": 1930561042
+      }
+    },
+    "breadth": {
+      "date": "2026-12-31",
+      "source": "TWSE MI_INDEX 每日收盤",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "up": 556,
+        "down": 413,
+        "flat": 111,
+        "percent": 51.48148148148148
+      }
+    },
+    "otc": {
+      "date": "2026-12-31",
+      "source": "TPEx tpex_index",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "close": 302.22,
+        "change": 2.26
+      }
+    },
+    "valuation": {
+      "date": "2026-12-31",
+      "source": "TWSE BWIBBU_d 個股本益比中位數",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "pe": 15.3
+      }
+    },
+    "margin": {
+      "date": "2026-12-31",
+      "source": "FinMind / TWSE",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "balance": 8546814
+      }
+    },
+    "futures": {
+      "date": "2026-12-31",
+      "source": "FinMind / TAIFEX",
+      "status": "ok",
+      "freshness": "recent",
+      "data": [
+        {
+          "name": "自營商",
+          "net": -3574
+        },
+        {
+          "name": "投信",
+          "net": 100317
+        },
+        {
+          "name": "外資",
+          "net": -102910
+        }
+      ]
+    },
+    "options": {
+      "date": "2026-12-31",
+      "source": "FinMind / TAIFEX",
+      "status": "ok",
+      "freshness": "recent",
+      "data": [
+        {
+          "name": "自營商",
+          "type": "買權",
+          "long": 23649,
+          "short": 17309
+        },
+        {
+          "name": "投信",
+          "type": "買權",
+          "long": 135,
+          "short": 23003
+        },
+        {
+          "name": "外資",
+          "type": "買權",
+          "long": 33712,
+          "short": 22003
+        },
+        {
+          "name": "自營商",
+          "type": "賣權",
+          "long": 13508,
+          "short": 13214
+        },
+        {
+          "name": "投信",
+          "type": "賣權",
+          "long": 174,
+          "short": 0
+        },
+        {
+          "name": "外資",
+          "type": "賣權",
+          "long": 14611,
+          "short": 14181
+        }
+      ]
+    },
+    "putCall": {
+      "date": "2026-12-31",
+      "source": "TAIFEX 臺指選擇權 Put/Call",
+      "status": "ok",
+      "freshness": "recent",
+      "data": {
+        "putOI": 47788,
+        "callOI": 88293,
+        "ratio": 54.12433601757784
+      }
+    }
+  },
+  "risks": [
+    {
+      "name": "指數回撤",
+      "value": -22.052825477620086,
+      "unit": "%",
+      "threshold": "近 60 日高點回撤達 10%",
+      "active": true,
+      "date": "2026-12-31",
+      "samples": 82,
+      "required": 60,
+      "reason": ""
+    },
+    {
+      "name": "趨勢轉弱",
+      "value": 0.8768457870000912,
+      "unit": "%",
+      "threshold": "加權指數低於 20 日均線 3%",
+      "active": false,
+      "date": "2026-12-31",
+      "samples": 82,
+      "required": 20,
+      "reason": ""
+    },
+    {
+      "name": "市場寬度",
+      "value": 51.48148148148148,
+      "unit": "%",
+      "threshold": "上市四碼證券上漲家數占比低於 30%",
+      "active": false,
+      "date": "2026-12-31",
+      "samples": 1,
+      "required": 1,
+      "reason": ""
+    },
+    {
+      "name": "融資擴張",
+      "value": -0.19075926391097786,
+      "unit": "%",
+      "threshold": "上市融資餘額 5 個交易日增加 5%",
+      "active": false,
+      "date": "2026-12-31",
+      "samples": 14,
+      "required": 6,
+      "reason": ""
+    },
+    {
+      "name": "估值偏高",
+      "value": 88,
+      "unit": "百分位",
+      "threshold": "本益比代理值位於累積資料前 10%",
+      "active": false,
+      "date": "2026-12-31",
+      "samples": 25,
+      "required": 20,
+      "reason": ""
+    }
+  ],
+  "errors": []
+}

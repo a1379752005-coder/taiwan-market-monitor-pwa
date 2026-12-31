@@ -1,0 +1,25 @@
+台股觀測站｜公開資料摘要
+資料收集時間：2026-12-31T12:50:31.143Z
+摘要日期：2026-12-31
+公開盤後快照。估值為上市個股本益比中位數代理值。各來源日期可能不同。
+
+各來源
+taiex｜2026-12-31｜recent｜TWSE MI_INDEX 每日收盤｜{"close":38835.27,"change":-240.64}
+tsmc｜2026-12-31｜recent｜TWSE MI_INDEX 每日收盤｜{"close":2150,"change":-25}
+chips｜2026-12-31｜recent｜TWSE BFI82U｜{"foreign":-21471246986,"trust":-394546557,"dealer":1930561042}
+breadth｜2026-12-31｜recent｜TWSE MI_INDEX 每日收盤｜{"up":556,"down":413,"flat":111,"percent":51.48148148148148}
+otc｜2026-12-31｜recent｜TPEx tpex_index｜{"close":302.22,"change":2.26}
+valuation｜2026-12-31｜recent｜TWSE BWIBBU_d 個股本益比中位數｜{"pe":15.3}
+margin｜2026-12-31｜recent｜FinMind / TWSE｜{"balance":8546814}
+futures｜2026-12-31｜recent｜FinMind / TAIFEX｜[{"name":"自營商","net":-3574},{"name":"投信","net":100317},{"name":"外資","net":-102910}]
+options｜2026-12-31｜recent｜FinMind / TAIFEX｜[{"name":"自營商","type":"買權","long":23649,"short":17309},{"name":"投信","type":"買權","long":135,"short":23003},{"name":"外資","type":"買權","long":33712,"short":22003},{"name":"自營商","type":"賣權","long":13508,"short":13214},{"name":"投信","type":"賣權","long":174,"short":0},{"name":"外資","type":"賣權","long":14611,"short":14181}]
+putCall｜2026-12-31｜recent｜TAIFEX 臺指選擇權 Put/Call｜{"putOI":47788,"callOI":88293,"ratio":54.12433601757784}
+
+風險觀察
+指數回撤｜已觸發｜數值 -22.052825477620086 %｜樣本 82/60｜2026-12-31｜
+趨勢轉弱｜未觸發｜數值 0.8768457870000912 %｜樣本 82/20｜2026-12-31｜
+市場寬度｜未觸發｜數值 51.48148148148148 %｜樣本 1/1｜2026-12-31｜
+融資擴張｜未觸發｜數值 -0.19075926391097786 %｜樣本 14/6｜2026-12-31｜
+估值偏高｜未觸發｜數值 88 百分位｜樣本 25/20｜2026-12-31｜
+
+收集異常：[]

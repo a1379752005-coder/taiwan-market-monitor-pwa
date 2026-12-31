@@ -1,6 +1,9 @@
 name: Taiwan Market Monitor
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['public/**', 'scripts/**', 'tests/**', '.github/workflows/market.yml', 'package.json']
   schedule:
     - cron: '30 9 * * 1-5'
     - cron: '30 11 * * 1-5'
@@ -31,8 +34,14 @@ jobs:
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
         run: npm run collect
+      - name: Refresh TSMC from daily exchange report
+        run: node scripts/tsmc.mjs
+      - name: Refresh market Put/Call ratio
+        run: node scripts/put-call.mjs
       - name: Backfill historical valuation
         run: node scripts/backfill.mjs
+      - name: Publish readable summary
+        run: node scripts/brief.mjs
       - name: Save project and history
         run: |
           git config user.name 'market-data-bot'

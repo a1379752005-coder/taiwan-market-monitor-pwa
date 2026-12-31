@@ -1,0 +1,34 @@
+name: Quality checks
+on:
+  push:
+    branches: [quality-gpt-readable]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run tests
+        run: npm test
+      - name: Refresh dated daily close
+        run: node scripts/tsmc.mjs
+      - name: Refresh market Put/Call ratio
+        run: node scripts/put-call.mjs
+      - name: Generate readable summary
+        run: node scripts/brief.mjs
+      - name: Save refreshed feature snapshot
+        if: github.event_name == 'push' && github.ref == 'refs/heads/quality-gpt-readable'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/market.json public/data/brief.json public/brief.txt
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh dated close and readable summary'
+            git push origin HEAD:quality-gpt-readable
+          fi
