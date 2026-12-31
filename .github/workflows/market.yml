@@ -33,6 +33,7 @@ jobs:
       - name: Collect market data
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: npm run collect
       - name: Refresh TSMC from daily exchange report
         run: node scripts/tsmc.mjs
