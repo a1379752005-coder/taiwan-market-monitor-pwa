@@ -1,4 +1,5 @@
-import { number, metrics, quantile } from './core.mjs';
+import { number, quantile } from './core.mjs';
+import { assess, freshness } from './quality.mjs';
 const $=s=>document.querySelector(s);
 const pages=[['home','⌂','首頁'],['chips','⇄','籌碼'],['risk','◉','風險'],['value','≋','估值'],['history','▤','歷史']];
 const names={taiex:'加權指數',tsmc:'台積電',otc:'櫃買指數',breadth:'上市市場寬度',chips:'上市三大法人',valuation:'上市本益比中位數',margin:'上市融資餘額',futures:'台指期法人',options:'台指選擇權法人'};
@@ -7,6 +8,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=(n,d=2)=>number(n)===null?'—':Number(n).toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:d});
 const signed=(n,d=2)=>number(n)===null?'—':(n>0?'+':'')+fmt(n,d);
 const cls=n=>number(n)===null?'':n>0?'up':n<0?'down':'';
+const metrics=rows=>assess(rows,data.sections);
 const section=k=>data.sections?.[k];
 const val=k=>section(k)?.data;
 const dt=k=>section(k)?.date||'尚無資料';
@@ -46,7 +48,7 @@ function home(){
 }
 function risk(){
   return heading('Risk monitor','五大風險警示','規則式觀察指標 · 非崩盤預測')+
-    '<section class="panel">'+metrics(data.history).map(r=>'<div class="risk-row"><div><div class="risk-title"><span class="lamp '+(r.active===null?'':r.active?'on':'off')+'"></span>'+r.name+'</div><div class="sub">'+r.threshold+'</div></div><div class="right"><strong>'+fmt(r.value,1)+(r.value===null?'':' '+r.unit)+'</strong><div class="sub">'+(r.active===null?'資料不足':r.active?'已觸發':'未觸發')+'</div></div></div>').join('')+'</section>'+
+    '<section class="panel">'+metrics(data.history).map(r=>'<div class="risk-row"><div><div class="risk-title"><span class="lamp '+(r.active===null?'':r.active?'on':'off')+'"></span>'+r.name+'</div><div class="sub">'+r.threshold+'</div><div class="sub">樣本 '+r.samples+'/'+r.required+' · '+esc(r.date||'無日期')+(r.reason?' · '+esc(r.reason):'')+'</div></div><div class="right"><strong>'+fmt(r.value,1)+(r.value===null?'':' '+r.unit)+'</strong><div class="sub">'+(r.active===null?'暫無判定':r.active?'已觸發':'未觸發')+'</div></div></div>').join('')+'</section>'+
     callout('門檻為本工具設定的觀察規則。指數需累積 20 / 60 個交易日，融資需 6 筆，估值需 20 筆。灰燈表示資料不足。');
 }
 function chips(){
@@ -81,8 +83,9 @@ function status(){
   let errors=data.errors||[];
   return heading('Data health','資料狀態','來源、日期與更新紀錄')+
     '<section class="panel"><h2>最近收集時間</h2><div class="sub">'+(data.updatedAt?esc(new Date(data.updatedAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})):'初始公開快照')+' · 台北時間</div><div class="actions"><button class="button primary" id="refresh">重新讀取快照</button></div></section>'+
-    '<section class="panel"><h2>各項資料</h2>'+Object.entries(names).map(([k,n])=>'<div class="data-row"><div><strong>'+n+'</strong><div class="sub">'+esc(section(k)?.source||'尚未取得')+'</div></div><div class="right"><span class="pill">'+dt(k)+'</span></div></div>').join('')+'</section>'+
+    '<section class="panel"><h2>各項資料</h2>'+Object.entries(names).map(([k,n])=>'<div class="data-row"><div><strong>'+n+'</strong><div class="sub">'+esc(section(k)?.source||'尚未取得')+' · '+({recent:'近期',stale:'資料過舊',unknown:'日期未知'}[freshness(section(k)?.date)])+'</div></div><div class="right"><span class="pill">'+dt(k)+'</span></div></div>').join('')+'</section>'+
     '<section class="panel"><h2>最近收集異常</h2>'+(errors.length?errors.map(e=>'<div class="data-row"><span>'+esc(names[e.section]||e.section)+'</span><span class="pill warn">'+esc(e.message)+'</span></div>').join(''):'<div class="sub">沒有記錄到異常。</div>')+'</section>'+
+    callout('<a href="./brief.txt">文字摘要</a> · <a href="./data/brief.json">JSON 摘要</a>')+
     callout('資料來源為臺灣證券交易所、櫃買中心及 FinMind 提供的交易所／期交所資料。資料收集失敗時保留最後成功值。'+(offline?' 目前無法連線，顯示本機快取。':''));
 }
 function render(){
