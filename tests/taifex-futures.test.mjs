@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseOfficial,parseFinMind,parseDatedReport,compareFutures,collectFutures,parseNight,smallTraderProxy} from '../scripts/taifex-futures.mjs';
+import {parseOfficial,parseFinMind,parseDatedReport,compareFutures,collectFutures,parseNight,parseNightReport,smallTraderProxy} from '../scripts/taifex-futures.mjs';
 const names=['自營商','投信','外資'];
 const date='2026-12-30';
 const official=names.map((name,i)=>({Date:'20261230',ContractCode:'臺股期貨',Item:name==='外資'?'外資及陸資':name,
@@ -36,6 +36,11 @@ test('night uses last trade and volume, not settlement or weekly contracts',()=>
     Open:'100',High:'110',Low:'90',Last:'105',Volume:'12',SettlementPrice:'NULL'};
   assert.equal(parseNight([row,{...row,'ContractMonth(Week)':'202701W1'}]).last,105);
   assert.throws(()=>parseNight([{...row,Volume:'0'}]));
+});
+test('dated night report rejects other dates and reads the single contract table',()=>{
+  const html='<p>日期： 2026/12/30</p><table>未沖銷契約量 成交量 TX<tr>'+['TX','202701','100','110','90','105','▼-5','▼-1.2%','12'].map(v=>'<td>'+v+'</td>').join('')+'</tr></table>';
+  assert.equal(parseNightReport(html,'2026-12-30').changePct,-1.2);
+  assert.throws(()=>parseNightReport(html,'2026-12-31'));
 });
 test('small contract residual is a proxy and requires matching dates',()=>{
   const inst=official.map(r=>({...r,ContractCode:'小型臺指期貨'}));
