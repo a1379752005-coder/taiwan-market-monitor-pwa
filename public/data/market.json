@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T10:12:02.991Z",
+  "updatedAt": "2027-01-01T12:07:08.416Z",
   "sections": {
     "taiex": {
       "date": "2026-12-31",
@@ -9,7 +9,7 @@
       },
       "source": "TWSE FMTQIK",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z"
+      "fetchedAt": "2027-01-01T12:07:08.416Z"
     },
     "tsmc": {
       "date": "2026-12-31",
@@ -19,7 +19,7 @@
       },
       "source": "TWSE STOCK_DAY_ALL",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z"
+      "fetchedAt": "2027-01-01T12:07:08.416Z"
     },
     "chips": {
       "date": "2026-12-31",
@@ -30,7 +30,7 @@
       },
       "source": "TWSE BFI82U",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z"
+      "fetchedAt": "2027-01-01T12:07:08.416Z"
     },
     "breadth": {
       "date": "2026-12-31",
@@ -42,7 +42,7 @@
       },
       "source": "TWSE STOCK_DAY_ALL",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z"
+      "fetchedAt": "2027-01-01T12:07:08.416Z"
     },
     "otc": {
       "date": "2026-12-31",
@@ -61,7 +61,7 @@
       },
       "source": "TWSE BWIBBU_d 個股本益比中位數",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z"
+      "fetchedAt": "2027-01-01T12:07:08.416Z"
     },
     "margin": {
       "date": "2026-12-31",
@@ -70,7 +70,7 @@
       },
       "source": "FinMind / TWSE",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z"
+      "fetchedAt": "2027-01-01T12:07:08.416Z"
     },
     "futures": {
       "date": "2026-12-31",
@@ -117,7 +117,7 @@
       ],
       "source": "FinMind / TAIFEX",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z",
+      "fetchedAt": "2027-01-01T12:07:08.416Z",
       "comparison": null,
       "previousDate": "2026-12-30",
       "previousSource": "FinMind / TAIFEX"
@@ -182,7 +182,7 @@
       ],
       "source": "FinMind / TAIFEX",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z",
+      "fetchedAt": "2027-01-01T12:07:08.416Z",
       "previousDate": "2026-12-30",
       "previousSource": "FinMind / TAIFEX",
       "comparison": null
@@ -968,7 +968,7 @@
       },
       "source": "Cboe VIX 歷史收盤",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z"
+      "fetchedAt": "2027-01-01T12:07:08.416Z"
     },
     "us10y": {
       "date": "2026-12-30",
@@ -1063,7 +1063,7 @@
       },
       "source": "美國財政部 10 年期殖利率",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z"
+      "fetchedAt": "2027-01-01T12:07:08.416Z"
     },
     "wti": {
       "date": "2026-12-29",
@@ -1174,7 +1174,7 @@
       },
       "source": "FRED / EIA WTI 現貨",
       "status": "ok",
-      "fetchedAt": "2027-01-01T10:12:02.991Z"
+      "fetchedAt": "2027-01-01T12:07:08.416Z"
     }
   },
   "history": [
