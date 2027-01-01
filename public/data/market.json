@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T15:13:42.328Z",
+  "updatedAt": "2027-01-01T10:12:02.991Z",
   "sections": {
     "taiex": {
       "date": "2026-12-31",
@@ -7,9 +7,9 @@
         "close": 38835.27,
         "change": -240.64
       },
-      "source": "TWSE MI_INDEX 每日收盤",
+      "source": "TWSE FMTQIK",
       "status": "ok",
-      "fetchedAt": "2026-12-31T15:13:56.350Z"
+      "fetchedAt": "2027-01-01T10:12:02.991Z"
     },
     "tsmc": {
       "date": "2026-12-31",
@@ -17,9 +17,9 @@
         "close": 2150,
         "change": -25
       },
-      "source": "TWSE MI_INDEX 每日收盤",
+      "source": "TWSE STOCK_DAY_ALL",
       "status": "ok",
-      "fetchedAt": "2026-12-31T15:13:56.350Z"
+      "fetchedAt": "2027-01-01T10:12:02.991Z"
     },
     "chips": {
       "date": "2026-12-31",
@@ -30,7 +30,7 @@
       },
       "source": "TWSE BFI82U",
       "status": "ok",
-      "fetchedAt": "2026-12-31T15:13:42.328Z"
+      "fetchedAt": "2027-01-01T10:12:02.991Z"
     },
     "breadth": {
       "date": "2026-12-31",
@@ -40,9 +40,9 @@
         "flat": 111,
         "percent": 51.48148148148148
       },
-      "source": "TWSE MI_INDEX 每日收盤",
+      "source": "TWSE STOCK_DAY_ALL",
       "status": "ok",
-      "fetchedAt": "2026-12-31T15:13:56.350Z"
+      "fetchedAt": "2027-01-01T10:12:02.991Z"
     },
     "otc": {
       "date": "2026-12-31",
@@ -61,7 +61,7 @@
       },
       "source": "TWSE BWIBBU_d 個股本益比中位數",
       "status": "ok",
-      "fetchedAt": "2026-12-31T12:50:49.915Z"
+      "fetchedAt": "2027-01-01T10:12:02.991Z"
     },
     "margin": {
       "date": "2026-12-31",
@@ -70,7 +70,7 @@
       },
       "source": "FinMind / TWSE",
       "status": "ok",
-      "fetchedAt": "2026-12-31T15:13:42.328Z"
+      "fetchedAt": "2027-01-01T10:12:02.991Z"
     },
     "futures": {
       "date": "2026-12-31",
@@ -115,15 +115,12 @@
           "netAmountChange": 19354797
         }
       ],
-      "source": "TAIFEX 公開報表",
+      "source": "FinMind / TAIFEX",
       "status": "ok",
-      "fetchedAt": "2026-12-31T15:13:42.328Z",
-      "comparison": {
-        "same": true,
-        "differences": []
-      },
+      "fetchedAt": "2027-01-01T10:12:02.991Z",
+      "comparison": null,
       "previousDate": "2026-12-30",
-      "previousSource": "TAIFEX 公開報表"
+      "previousSource": "FinMind / TAIFEX"
     },
     "options": {
       "date": "2026-12-31",
@@ -183,15 +180,12 @@
           "netChange": -17
         }
       ],
-      "source": "TAIFEX 公開報表",
+      "source": "FinMind / TAIFEX",
       "status": "ok",
-      "fetchedAt": "2026-12-31T15:13:42.328Z",
+      "fetchedAt": "2027-01-01T10:12:02.991Z",
       "previousDate": "2026-12-30",
       "previousSource": "FinMind / TAIFEX",
-      "comparison": {
-        "sameDate": true,
-        "match": true
-      }
+      "comparison": null
     },
     "putCall": {
       "date": "2026-12-31",
@@ -866,14 +860,10 @@
       "fetchedAt": "2026-12-31T15:13:42.328Z"
     },
     "vix": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "data": {
-        "value": 16.82,
+        "value": 17.69,
         "history": [
-          {
-            "date": "2026-11-25",
-            "value": 28.29
-          },
           {
             "date": "2026-11-26",
             "value": 26.8
@@ -969,12 +959,16 @@
           {
             "date": "2026-12-30",
             "value": 16.82
+          },
+          {
+            "date": "2026-12-31",
+            "value": 17.69
           }
         ]
       },
       "source": "Cboe VIX 歷史收盤",
       "status": "ok",
-      "fetchedAt": "2026-12-31T15:13:42.328Z"
+      "fetchedAt": "2027-01-01T10:12:02.991Z"
     },
     "us10y": {
       "date": "2026-12-30",
@@ -1069,7 +1063,7 @@
       },
       "source": "美國財政部 10 年期殖利率",
       "status": "ok",
-      "fetchedAt": "2026-12-31T15:13:42.328Z"
+      "fetchedAt": "2027-01-01T10:12:02.991Z"
     },
     "wti": {
       "date": "2026-12-29",
@@ -1180,7 +1174,7 @@
       },
       "source": "FRED / EIA WTI 現貨",
       "status": "ok",
-      "fetchedAt": "2026-12-31T15:13:42.328Z"
+      "fetchedAt": "2027-01-01T10:12:02.991Z"
     }
   },
   "history": [
@@ -1726,8 +1720,24 @@
   ],
   "errors": [
     {
-      "section": "valuation",
-      "message": "來源日期落後，保留較新資料"
+      "section": "otc",
+      "message": "櫃買指數欄位缺漏"
+    },
+    {
+      "section": "nightFutures",
+      "message": "夜盤資料暫無"
+    },
+    {
+      "section": "optionStrikes",
+      "message": "期交所 HTTP 403"
+    },
+    {
+      "section": "daily_close",
+      "message": "每日收盤資料尚未公布"
+    },
+    {
+      "section": "putCall",
+      "message": "HTTP 403"
     }
   ]
 }

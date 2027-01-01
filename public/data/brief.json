@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedFor": "2026-12-31",
-  "updatedAt": "2026-12-31T15:13:42.328Z",
+  "generatedFor": "2027-01-01",
+  "updatedAt": "2027-01-01T10:12:02.991Z",
   "note": "公開盤後快照。估值為上市個股本益比中位數代理值。各來源日期可能不同。",
   "sources": {
     "taiex": {
       "date": "2026-12-31",
-      "source": "TWSE MI_INDEX 每日收盤",
+      "source": "TWSE FMTQIK",
       "status": "ok",
       "freshness": "recent",
       "data": {
@@ -16,7 +16,7 @@
     },
     "tsmc": {
       "date": "2026-12-31",
-      "source": "TWSE MI_INDEX 每日收盤",
+      "source": "TWSE STOCK_DAY_ALL",
       "status": "ok",
       "freshness": "recent",
       "data": {
@@ -37,7 +37,7 @@
     },
     "breadth": {
       "date": "2026-12-31",
-      "source": "TWSE MI_INDEX 每日收盤",
+      "source": "TWSE STOCK_DAY_ALL",
       "status": "ok",
       "freshness": "recent",
       "data": {
@@ -77,7 +77,7 @@
     },
     "futures": {
       "date": "2026-12-31",
-      "source": "TAIFEX 公開報表",
+      "source": "FinMind / TAIFEX",
       "status": "ok",
       "freshness": "recent",
       "data": [
@@ -124,7 +124,7 @@
     },
     "options": {
       "date": "2026-12-31",
-      "source": "TAIFEX 公開報表",
+      "source": "FinMind / TAIFEX",
       "status": "ok",
       "freshness": "recent",
       "data": [
@@ -857,17 +857,13 @@
       }
     },
     "vix": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "source": "Cboe VIX 歷史收盤",
       "status": "ok",
       "freshness": "recent",
       "data": {
-        "value": 16.82,
+        "value": 17.69,
         "history": [
-          {
-            "date": "2026-11-25",
-            "value": 28.29
-          },
           {
             "date": "2026-11-26",
             "value": 26.8
@@ -963,6 +959,10 @@
           {
             "date": "2026-12-30",
             "value": 16.82
+          },
+          {
+            "date": "2026-12-31",
+            "value": 17.69
           }
         ]
       }
@@ -1215,12 +1215,12 @@
       "name": "VIX 上升",
       "unit": "%",
       "threshold": "近 5 筆升幅 10% 黃燈、20% 紅燈",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "samples": 25,
       "required": 6,
-      "value": -3.054755043227675,
-      "level": "green",
-      "active": false,
+      "value": 12.818877551020424,
+      "level": "yellow",
+      "active": true,
       "reason": ""
     },
     {
@@ -1238,8 +1238,24 @@
   ],
   "errors": [
     {
-      "section": "valuation",
-      "message": "來源日期落後，保留較新資料"
+      "section": "otc",
+      "message": "櫃買指數欄位缺漏"
+    },
+    {
+      "section": "nightFutures",
+      "message": "夜盤資料暫無"
+    },
+    {
+      "section": "optionStrikes",
+      "message": "期交所 HTTP 403"
+    },
+    {
+      "section": "daily_close",
+      "message": "每日收盤資料尚未公布"
+    },
+    {
+      "section": "putCall",
+      "message": "HTTP 403"
     }
   ]
 }
